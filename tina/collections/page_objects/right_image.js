@@ -3,7 +3,7 @@ export default {
     label: "Right Image",
     type:"object",
     ui:{
-        defaultItem:{mainText:"Lorem Ipsum",image:"/uploads/tina.jpeg"}
+        defaultItem:{mainText:"Lorem Ipsum",image:"/uploads/tina.webp"}
     },
     fields:[
         {

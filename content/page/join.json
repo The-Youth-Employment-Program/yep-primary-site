@@ -16,7 +16,7 @@
       "_template": "secondaryNav"
     },
     {
-      "heroImage": "/uploads/PXL_20230720_172747770.jpg",
+      "heroImage": "/uploads/PXL_20230720_172747770.webp",
       "heroText": "Apply to be a Partner with the Youth Employment Program!",
       "heroButton": {
         "label": "Partner Scope of Work",
@@ -28,7 +28,7 @@
     {
       "sectionTitle": "YEP is a relationship organization. ",
       "sectionText": "We aim to support our partners solving problems such as employee, education, recruitment, and working as a partner to help solve the issues with the lack of housing.\n",
-      "bg_img": "/uploads/PXL_20230720_172747770.jpg",
+      "bg_img": "/uploads/PXL_20230720_172747770.webp",
       "_template": "textBox"
     },
     {
@@ -40,7 +40,7 @@
       "feature": [
         {
           "featureName": "Existing Partners",
-          "featureImage": "/uploads/PXL_20230720_170352420.jpg",
+          "featureImage": "/uploads/PXL_20230720_170352420.webp",
           "featureText": "The Youth Employment Program has built up meaningful relationships with a number of organizations we are happy to call our partners. These organizations share our mission or have dedicated themselves to aid us in our mission to develop outstanding leaders for our shared communities and ecosystems.",
           "featureLink": "./team/partners",
           "featureSubtext": "Individuals and Organizations"
@@ -50,7 +50,7 @@
     },
     {
       "mainText": "Partner with Youth Employment Program to get your projects done, help provide experience and work for local youth, and better our communities and ecosystems.",
-      "image": "/uploads/PXL_20230720_172747770.jpg",
+      "image": "/uploads/PXL_20230720_172747770.webp",
       "title": "Work with us",
       "pageLink": {
         "label": "Apply for Partnership",

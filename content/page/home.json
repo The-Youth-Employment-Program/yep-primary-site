@@ -2,7 +2,7 @@
   "pageTitle": "Youth Employment Program - Home",
   "section": [
     {
-      "heroImage": "/uploads/PXL_20230621_144828605.jpg",
+      "heroImage": "/uploads/PXL_20230621_144828605.webp",
       "heroText": "Gain Experience and Community Connections\nYouth Employment Program",
       "heroButton": {
         "label": "Apply for Work",
@@ -58,14 +58,14 @@
     },
     {
       "mainText": "The Youth employment Program (Y.E.P.) is a non-profit organization that works with individuals to allow them to gain valuable insight into the working environment. The individuals that Y.E.P. hires, leave with a unique skill set that might not otherwise be available to them.\n\nWhile working for Y.E.P., individuals have access to multiple job skill sets. These job skills that Y.E.P. teaches allow for individuals to advance in their professional career journey.",
-      "image": "/uploads/PXL_20230718_163722766.jpg",
+      "image": "/uploads/PXL_20230718_163722766.webp",
       "bg_color": "",
       "text_color": "text-salmon-dark-g2",
       "_template": "rightImage"
     },
     {
       "mainText": "Y.E.P. aims to provide job skills and career technical training in various areas to those that want to further their professional career. While working for Y.E.P. individuals are also able to gain core life skills of responsibility, accountability, and leadership.",
-      "image": "/uploads/PXL_20230801_212114218.jpg",
+      "image": "/uploads/PXL_20230801_212114218.webp",
       "bg_color": "",
       "text_color": "text-salmon-dark-g2",
       "_template": "leftImage"
@@ -73,7 +73,7 @@
     {
       "actionCard": [
         {
-          "actionIcon": "/uploads/PXL_20230720_172747770.jpg",
+          "actionIcon": "/uploads/PXL_20230720_172747770.webp",
           "cardTitle": "Become a Partner",
           "actionText": "I want YEP to work on my projects!\n",
           "actionCall": {
@@ -82,7 +82,7 @@
           }
         },
         {
-          "actionIcon": "/uploads/PXL_20230801_212114218.jpg",
+          "actionIcon": "/uploads/PXL_20230801_212114218.webp",
           "cardTitle": "Work in the Rocky Mountains",
           "actionText": "I want to gain work experience in the Rocky Mountains\n",
           "actionCall": {
@@ -91,7 +91,7 @@
           }
         },
         {
-          "actionIcon": "/uploads/PXL_20230715_164556834.jpg",
+          "actionIcon": "/uploads/PXL_20230715_164556834.webp",
           "cardTitle": "Volunteer or Give",
           "actionText": "I want to help our youth, and I have some free resources!\n",
           "actionCall": {

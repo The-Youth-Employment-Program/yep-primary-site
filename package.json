@@ -9,6 +9,7 @@
     "dev": "tinacms dev -c \"next dev\"",
     "build": "tinacms build && next build",
     "build:local": "tinacms build --skip-cloud-checks --content=local && next build",
+    "optimize:images": "node scripts/optimize-images.mjs",
     "start": "serve out",
     "lint": "next lint"
   },
@@ -27,6 +28,7 @@
     "postcss": "^8.5.35",
     "postcss-import": "^16.2.0",
     "serve": "^14.2.5",
+    "sharp": "^0.34.5",
     "tailwindcss": "3.4.19",
     "typescript": "5.9.3"
   }
