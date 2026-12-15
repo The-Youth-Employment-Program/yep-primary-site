@@ -1,17 +1,14 @@
-
 import { useCallback, useState } from 'react'
-import { TinaMarkdown } from "tinacms/dist/rich-text";
 import { Layout } from "../../components/Layout";
 import { Seo } from "../../components/Seo";
 import { richTextToPlainText } from "../../lib/rich-text";
-import { tinaField, useTina } from "tinacms/dist/react";
+import { useTina } from "tinacms/dist/react";
 import { client } from "../../tina/__generated__/client";
 import { YepHead } from '../../components/YepHead';
 import { YepFoot } from '../../components/YepFoot';
 
 
-export default function Home(props) {
-  // data passes though in production mode and data is updated to the sidebar data in edit-mode
+export default function TeamMember(props) {
   const { data } = useTina({
     query: props.query,
     variables: props.variables,
@@ -22,18 +19,25 @@ export default function Home(props) {
 
   return (
     <Layout>
-      <YepHead />
-      <main className='mx-0 sm:mx-10 md:mx-20 lg:mx-24 2xl:mx-52'>
       <Seo
         title={data.team.name}
         description={data.team.position || data.team.partnerType || richTextToPlainText(data.team.blurb)}
         image={data.team.image}
         type="profile"
       />
+      <YepHead />
+      <main className='mx-0 sm:mx-10 md:mx-20 lg:mx-24 2xl:mx-52'>
       <div className="flex flex-col max-w-md p-6 shadow-lg rounded-lg text-salmon-red">
-          {/* on click img is replaced by p tag */}
-          { isOpen && <img onClick={toggleIsOpen} src={data.team.image} alt="" className="flex-shrink-0 object-cover h-64 rounded-lg sm:h-96 dark:bg-gray-500 aspect-square cursor-pointer" />}
-          { !isOpen && <p onClick={toggleIsOpen} className="h-64 rounded-lg sm:h-96 cursor-pointer">{data.team.blurb}</p>}
+          <button
+            type="button"
+            onClick={toggleIsOpen}
+            aria-expanded={!isOpen}
+            aria-label={isOpen ? `Show biography for ${data.team.name}` : `Show photo of ${data.team.name}`}
+            className="block w-full h-64 sm:h-96 text-left"
+          >
+            { isOpen && <img src={data.team.image} alt={data.team.name} loading="lazy" decoding="async" className="w-full h-full object-cover rounded-lg dark:bg-gray-500 aspect-square" />}
+            { !isOpen && <span className="block h-full overflow-hidden select-none">{data.team.blurb}</span>}
+          </button>
           <div>
               <h2 className="text-xl font-semibold">{data.team.name}</h2>
               <span className="block pb-2 text-sm text-salmon-green">{ data.team.position }{ data.team.qualifier }{ data.team.partnerType }</span>
@@ -41,7 +45,6 @@ export default function Home(props) {
       </div>
       </main>
       <YepFoot />
-      <pre>{ JSON.stringify(props, null, 2) }</pre>
     </Layout>
   );
 }

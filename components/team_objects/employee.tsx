@@ -1,6 +1,5 @@
 import { TeamEmployee } from "../../tina/__generated__/types";
 import { useCallback, useState } from 'react'
-import { tinaField } from "tinacms/dist/react";
 import React from "react";
 
 export function Employee(props: TeamEmployee) {
@@ -8,9 +7,16 @@ export function Employee(props: TeamEmployee) {
     return(
     <>
           <div key={props?.id} className="flex flex-col max-w-md p-6 shadow-lg rounded-lg text-salmon-red">
-                {/* on click img is replaced by p tag */}
-                { isOpen && <img onClick={toggleIsOpen} src={props?.image} alt={props?.name ? `${props.name}, ${props.position || "team member"}` : ""} loading="lazy" decoding="async" className="flex-shrink-0 object-cover h-64 rounded-lg sm:h-96 dark:bg-gray-500 aspect-square cursor-pointer" />}
-                { !isOpen && <p onClick={toggleIsOpen} className="flex-shrink-0 h-64 rounded-lg sm:h-96 cursor-pointer select-none overflow-hidden">{props?.blurb}</p>}
+                <button
+                    type="button"
+                    onClick={toggleIsOpen}
+                    aria-expanded={!isOpen}
+                    aria-label={isOpen ? `Show biography for ${props?.name || "team member"}` : `Show photo of ${props?.name || "team member"}`}
+                    className="block w-full h-64 sm:h-96 text-left"
+                >
+                    { isOpen && <img src={props?.image} alt={props?.name ? `${props.name}, ${props.position || "team member"}` : ""} loading="lazy" decoding="async" className="w-full h-full object-cover rounded-lg dark:bg-gray-500 aspect-square" />}
+                    { !isOpen && <span className="block h-full overflow-hidden select-none">{props?.blurb}</span>}
+                </button>
                 <div>
                     <h2 className="text-xl font-semibold">{props?.name}</h2>
                     <span className="block pb-2 text-sm text-salmon-green">{ props?.position }</span>
