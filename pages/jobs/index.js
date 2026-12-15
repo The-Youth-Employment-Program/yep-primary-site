@@ -50,7 +50,7 @@ export default function JobsList(props) {
                           </h6>
                         </a>
                         <div className="inline-block mr-4 pt-2 align-middle uppercase tracking-wide font-semibold border-0 text-salmon-tan border-salmon-tan">
-                            {job.node.branch?.branch}
+                            {job.node.branch?.branch || "General"}
                           </div>
                       </div>
                       <p className="line-clamp-2 px-8">{job.node.brief}</p>
@@ -80,7 +80,7 @@ export default function JobsList(props) {
                           </h6>
                         </a>
                         <div className="inline-block mr-4 pt-2 align-middle uppercase tracking-wide font-semibold border-0 text-salmon-tan border-salmon-tan">
-                            {job.node.branch?.branch}
+                            {job.node.branch?.branch || "General"}
                           </div>
                       </div>
                       <p className="line-clamp-2 px-8">{job.node.brief}</p>

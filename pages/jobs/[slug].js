@@ -61,7 +61,7 @@ export default function JobPosition(props) {
                   <span className="absolute uppercase bottom-0 right-0 text-salmon-tan tracking-wide text-sm">{positionTerm}</span>
                 </div>
                 <span className="uppercase tracking-wide text-xs">
-                  Location: {data.jobs.branch?.branch || "All/Remote"}
+                  Location: {data.jobs.branch?.branch || "General"}
                 </span>
                 <h2 className="text-xl font-semibold mt-6">Position Description:</h2>
                 <div className="mt-2">
