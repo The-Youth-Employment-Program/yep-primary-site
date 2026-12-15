@@ -23,22 +23,18 @@ completed on this branch from recommended follow-ups.
 - [x] Improve branch/location excerpt typography and the contact page layout.
 - [x] Normalize content-authored relative links (`./about`, `team/partners`)
       so they work on nested pages.
-- [x] Fix contact-form illustration paths and remove the stale hiring banner.
+- [x] Fix contact-form illustration paths; remove the stale hiring banner.
 - [x] Remove Dillon contact details from the sponsor and donate pages.
+- [x] Publish jobs as general-location roles and show the hiring banner
+      whenever at least one active job exists.
+- [x] Drop the Dillon reference from the Project Coordinator page copy.
+- [x] Rename team profiles to `Ian-Pasley` and `Blake-Sullivan`.
+- [x] Add per-page titles/descriptions, canonical URLs, Open Graph/Twitter
+      metadata, an OG image, `sitemap.xml`, and `robots.txt`.
+- [x] Make team/partner photo-bio toggles keyboard-accessible buttons.
 
 ## High priority
 
-- [ ] **Jobs page is currently empty.** All three job posts reference the
-      inactive Dillon location, so they are hidden and `/jobs/` shows the empty
-      state. Decide whether to repost them as general/remote positions or leave
-      careers offline until a location is active.
-- [ ] **Project Coordinator page still mentions Dillon.**
-      `content/page/Project-Coordinator.json` says the role is based in Dillon.
-      Review whether this page should be updated, unpublished, or removed.
-- [ ] **Team content/file mismatches.**
-      `content/team/Jan-Adams.json` contains Ian Pasley's profile. Rename the
-      file/slug (and add redirects if the old URL is indexed).
-      `Blake-Sulivan.json` is also misspelled (bio says Sullivan).
 - [ ] **Verify TinaCloud indexing after merge.** The new `active` field changes
       the GraphQL schema. Confirm master reindexes and `/admin/` can save
       location visibility changes.
@@ -62,13 +58,13 @@ completed on this branch from recommended follow-ups.
       reusable contact component or location reference.
 - [ ] Review the `Project-Coordinator` and old seasonal job copy for accuracy
       after the location change.
+- [ ] Add redirects from the old `/team/Jan-Adams/` and `/team/Blake-Sulivan/`
+      URLs if those pages were indexed.
 
 ## Performance / SEO
 
-- [ ] Add `robots.txt` and a generated `sitemap.xml`.
-- [ ] Add per-page Open Graph/Twitter metadata and canonical URLs.
-- [ ] Give every page a specific `<title>` and meta description. Many content
-      pages currently inherit the global title from `Layout`.
+- [ ] Review generated titles/descriptions for editorial quality; several
+      content page titles still need copy edits (for example "About Page").
 - [ ] Hero sections use CSS `background-image`; consider static image imports
       or a responsive `<picture>` so heroes can be preloaded and sized.
 - [ ] Add explicit width/height (or aspect-ratio containers) where practical to
@@ -82,8 +78,6 @@ completed on this branch from recommended follow-ups.
 
 ## Accessibility / cleanup
 
-- [ ] Team/partner cards toggle images with clickable `<img>`/`<p>` elements.
-      Convert these to buttons with keyboard focus and `aria-expanded`.
 - [ ] Review color contrast, especially salmon text on light backgrounds and
       white text on salmon.
 - [ ] Remove commented dead footer/nav code and unused imports in `YepFoot`.
@@ -95,8 +89,10 @@ completed on this branch from recommended follow-ups.
 
 ## Verification snapshot
 
-- `npm run build:local` builds successfully.
-- Built routes after filtering: `/contacts/Salmon` only (no Dillon), no job
-  detail pages, `/articles/Welcome-Salmon-ID` only (no drafts), newsletter list
-  empty and healthy.
-- Local crawl: 25 pages checked, no real broken internal links or assets.
+- `npm run build:local` and `npm run build:next` build successfully.
+- Built routes: `/contacts/Salmon` only (no Dillon), all three general-location
+  job pages, `/articles/Welcome-Salmon-ID` only (no drafts), and the empty
+  newsletter list.
+- Generated sitemap contains 39 URLs, including active jobs and the renamed
+  team profiles.
+- Local crawl: no real broken internal links or assets.
