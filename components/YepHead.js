@@ -1,8 +1,8 @@
 'use client'
 
 import Link from 'next/link'
-import Head from 'next/head'
 import { useCallback, useState } from 'react'
+import siteData from '../lib/generated/site-data.json'
 
 export const YepHead = () => {
 
@@ -49,6 +49,15 @@ export const YepHead = () => {
     
   </header>
 
+  {siteData.hasActiveJobs && (
+    <header className="bg-salmon-green">
+      <div className="flex justify-center px-2 py-1">
+        <Link href="/jobs" className="block px-2 py-1 text-salmon-red rounded font-medium tracking-wider hover:text-salmon-dark-g1">
+          We&apos;re hiring — see open positions
+        </Link>
+      </div>
+    </header>
+  )}
 </>
   )
 }

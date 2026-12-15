@@ -7,12 +7,15 @@
   },
   "scripts": {
     "dev": "tinacms dev -c \"next dev\"",
-    "build": "tinacms build && next build",
-    "build:local": "tinacms build --skip-cloud-checks --content=local && next build",
+    "build": "tinacms build && npm run build:next",
+    "build:local": "tinacms build --skip-cloud-checks --content=local && npm run build:next",
     "optimize:images": "node scripts/optimize-images.mjs",
     "optimize:export": "node scripts/optimize-export.mjs",
     "start": "serve out",
-    "lint": "next lint"
+    "lint": "next lint",
+    "predev": "npm run generate:site-data",
+    "build:next": "npm run generate:site-data && next build",
+    "generate:site-data": "node scripts/generate-site-data.mjs"
   },
   "dependencies": {
     "@stripe/stripe-js": "^10.5.0",

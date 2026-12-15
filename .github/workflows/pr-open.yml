@@ -20,6 +20,6 @@ jobs:
       - name: Build TinaCMS
         run: npx tinacms build
       - name: Build with Next.js (static export)
-        run: npx next build
+        run: npm run build:next
       - name: Optimize exported images
         run: npm run optimize:export
