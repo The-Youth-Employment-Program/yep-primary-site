@@ -83,7 +83,7 @@ jobs:
       - name: Build with Next.js (static export)
         run: npm run build:next
       - name: Optimize exported images
-        run: ${{ steps.detect-package-manager.outputs.runner }} run optimize:export
+        run: npm run optimize:export
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
