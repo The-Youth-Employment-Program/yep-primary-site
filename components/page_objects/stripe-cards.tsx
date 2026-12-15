@@ -11,7 +11,9 @@ export function StripeCards(props: PageSectionStripeCards) {
         {props.stripeCard?.map((cards,i) => {
             return (
                 <div key={i} className=" py-3 mt-4 mx-4 rounded-lg shadow-md">
-                    <img className="pb-6 w-full rounded-xl" src={cards?.stripeIcon || ""} alt={cards?.cardTitle || ""} loading="lazy" decoding="async"/>
+                    {cards?.stripeIcon && (
+                      <img className="pb-6 w-full rounded-xl" src={cards.stripeIcon} alt={cards?.cardTitle || ""} loading="lazy" decoding="async"/>
+                    )}
                     <h2 className="px-5 text-2xl font-medium">{ cards?.cardTitle }</h2>
                     <div className="px-5"> {/* this call doesn't work */}
                         <TinaMarkdown content={cards?.stripeText} />

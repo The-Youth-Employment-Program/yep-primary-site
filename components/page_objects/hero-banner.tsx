@@ -8,7 +8,7 @@ export function HeroBanner(props: PageSectionHeroBanner) {
   const sectionStyle = "relative bg-origin-content bg-cover bg-center md:bg-[center_-4rem] bg-no-repeat" //top-left works well... trying to find better option
   return(
       <>
-        <section className={sectionStyle} style={{backgroundImage: `url('${props.heroImage}')`}} data-tina-field={tinaField(props, "heroImage")}>  
+        <section className={sectionStyle} style={props.heroImage ? {backgroundImage: `url('${props.heroImage}')`} : undefined} data-tina-field={tinaField(props, "heroImage")}>  
           <div className="pt-20 pb-20 sm:pt-30 sm:pb-30 md:pt-40 md:pb-40 lg:pt-96 lg:pb-40">
             { props.heroText &&
               <div className="sm:max-w-3xl inline-block md:rounded-2xl p-8 md:ml-6 bg-salmon-dark-g2 bg-opacity-80 text-white font-semibold text-3xl shadow-lg" data-tina-field={tinaField(props, "heroText")}>

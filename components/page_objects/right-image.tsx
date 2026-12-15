@@ -6,10 +6,14 @@ import React from "react";
 import { normalizeHref } from "../../lib/links";
 
 export function RightImage(props: PageSectionRightImage) {
+    const hasImage = Boolean(props.image);
     let sectionStyle = `mt-14 sm:mt-0 md:grid md:grid-flow-dense md:grid-cols-2 lg:grid-cols-8 md:gap-0 md:my-10 md:rounded-lg md:shadow-md ${props.bg_color} ${props.text_color}`
+    const textCols = hasImage
+        ? "md:col-start-1 md:col-span-1 lg:col-start-1 lg:col-span-5"
+        : "md:col-start-1 md:col-span-2 lg:col-start-1 lg:col-span-8";
     return(
         <section className={sectionStyle}>  
-            <div className="md:col-start-1 md:col-span-1 lg:col-start-1 lg:col-span-5 mt-2 py-4 md:py-8 lg:py-16 xl:py-32 md:px-6 lg:text-xl lg:my-20 lg:mx-4 lg:px-6 text-justify">
+            <div className={`${textCols} mt-2 py-4 md:py-8 lg:py-16 xl:py-32 md:px-6 lg:text-xl lg:my-20 lg:mx-4 lg:px-6 text-justify`}>
                 { props.title && 
                     <div className="text-2xl mb-4 lg:text-3xl" data-tina-field={tinaField(props, "title")}>
                         {props.title}
@@ -26,11 +30,13 @@ export function RightImage(props: PageSectionRightImage) {
                     </a>
                 }
             </div>
-            <div className="md:col-start-2 md:col-span-1 lg:col-span-3 rounded-e-xl bg-center bg-cover" style={{backgroundImage: `url('${props.image}')`}} data-tina-field={tinaField(props, "image")}>
-                <a className="size-full">
-                    <img className="md:hidden min-h-full" src={props.image || ""} alt={props.title || ""} loading="lazy" decoding="async" />
-                </a>
-            </div>
+            {hasImage && (
+                <div className="md:col-start-2 md:col-span-1 lg:col-span-3 rounded-e-xl bg-center bg-cover" style={{backgroundImage: `url('${props.image}')`}} data-tina-field={tinaField(props, "image")}>
+                    <a className="size-full">
+                        <img className="md:hidden min-h-full" src={props.image} alt={props.title || ""} loading="lazy" decoding="async" />
+                    </a>
+                </div>
+            )}
         </section>
     )
 }

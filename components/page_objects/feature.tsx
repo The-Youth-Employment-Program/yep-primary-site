@@ -17,7 +17,9 @@ export function Feature(props: PageSectionFeatures) {
                 {props.feature?.map((featureItem,i) => {
                     return( // Animate each one to scroll after delay?
                         <div key={i} className="flex flex-col lg:h-80 overflow-hidden rounded-lg shadow-lg lg:flex-row ">
-                            <img src={featureItem?.featureImage || ""} alt={featureItem?.featureName || ""} loading="lazy" decoding="async" className="object-center" /> {/* h-80 aspect-video  */}
+                            {featureItem?.featureImage && (
+                              <img src={featureItem.featureImage} alt={featureItem?.featureName || ""} loading="lazy" decoding="async" className="object-center" />
+                            )} {/* h-80 aspect-video  */}
                             <div className="flex flex-col justify-center flex-1 p-6">
                                 <span className="text-xs text-salmon-light-g1 uppercase">{featureItem?.featureSubtext}</span>
                                 <a href={normalizeHref(featureItem?.featureLink)}><h3 className="text-3xl text-salmon-dark-g1 font-bold">{featureItem?.featureName}</h3></a>

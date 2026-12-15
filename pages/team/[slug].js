@@ -15,7 +15,8 @@ export default function TeamMember(props) {
     data: props.data,
   });
 
-  const [isOpen, toggleIsOpen] = useToggle();
+  const hasImage = Boolean(data.team.image);
+  const [isOpen, toggleIsOpen] = useToggle(hasImage);
 
   return (
     <Layout>
@@ -30,13 +31,14 @@ export default function TeamMember(props) {
       <div className="flex flex-col max-w-md p-6 shadow-lg rounded-lg text-salmon-red">
           <button
             type="button"
-            onClick={toggleIsOpen}
-            aria-expanded={!isOpen}
-            aria-label={isOpen ? `Show biography for ${data.team.name}` : `Show photo of ${data.team.name}`}
-            className="block w-full h-64 sm:h-96 text-left"
+            onClick={hasImage ? toggleIsOpen : undefined}
+            disabled={!hasImage}
+            aria-expanded={hasImage ? !isOpen : undefined}
+            aria-label={hasImage ? (isOpen ? `Show biography for ${data.team.name}` : `Show photo of ${data.team.name}`) : undefined}
+            className="block w-full h-64 sm:h-96 text-left disabled:cursor-default"
           >
-            { isOpen && <img src={data.team.image} alt={data.team.name} loading="lazy" decoding="async" className="w-full h-full object-cover rounded-lg dark:bg-gray-500 aspect-square" />}
-            { !isOpen && <span className="block h-full overflow-hidden select-none">{data.team.blurb}</span>}
+            { hasImage && isOpen && <img src={data.team.image} alt={data.team.name} loading="lazy" decoding="async" className="w-full h-full object-cover rounded-lg dark:bg-gray-500 aspect-square" />}
+            { (!hasImage || !isOpen) && <span className="block h-full overflow-hidden select-none">{data.team.blurb || "No biography available."}</span>}
           </button>
           <div>
               <h2 className="text-xl font-semibold">{data.team.name}</h2>
