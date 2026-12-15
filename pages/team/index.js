@@ -38,12 +38,10 @@ export default function Team(props) {
                   }
               })}
             </div>
-            <Link href="team/employees">
-              <a className="flex uppercase font-medium text-md text-salmon-red hover:text-salmon-tan ml-4 sm:ml-0 mb-14">Full Staff
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="ml-2 w-5 h-5">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-                </svg>
-              </a>
+            <Link href="team/employees" className="flex uppercase font-medium text-md text-salmon-red hover:text-salmon-tan ml-4 sm:ml-0 mb-14">Full Staff
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="ml-2 w-5 h-5">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+              </svg>
             </Link>
 
             <div className="mb-4 ml-4 sm:ml-0 tracking-wide text-xl font-semibold">YEP Board:</div>
@@ -56,12 +54,10 @@ export default function Team(props) {
                   }
               })}
             </div>
-            <Link href="team/board">
-              <a className="flex uppercase font-medium text-md text-salmon-red hover:text-salmon-tan ml-4 sm:ml-0 mb-14">Full Board 
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="ml-2 w-5 h-5">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-                </svg>
-              </a>
+            <Link href="team/board" className="flex uppercase font-medium text-md text-salmon-red hover:text-salmon-tan ml-4 sm:ml-0 mb-14">Full Board
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="ml-2 w-5 h-5">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+              </svg>
             </Link>
 
           </section>

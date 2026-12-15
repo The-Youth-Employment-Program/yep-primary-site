@@ -1,4 +1,5 @@
 import React from 'react'
+import '../public/styles/global.css'
 
 const App = ({ Component, pageProps }) => {
   return (

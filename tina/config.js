@@ -6,12 +6,24 @@ import team from "./collections/team";
 import jobs from "./collections/jobs";
 import stripeContent from "./collections/stripe-content";
 
+// Accept both the current NEXT_PUBLIC_* names and the legacy TINA_PUBLIC_*
+// names so local dev, CI, and TinaCloud all resolve the same credentials.
+const clientId =
+  process.env.NEXT_PUBLIC_TINA_CLIENT_ID ||
+  process.env.TINA_PUBLIC_CLIENT_ID ||
+  "";
+const token = process.env.TINA_TOKEN || "";
+const branch =
+  process.env.NEXT_PUBLIC_TINA_BRANCH ||
+  process.env.TINA_PUBLIC_BRANCH ||
+  process.env.VERCEL_GIT_COMMIT_REF || // Vercel branch env
+  process.env.HEAD || // Netlify branch env
+  "";
+
 export const config = defineConfig({
-  clientId: `${process.env.TINA_PUBLIC_CLIENT_ID}` || "",
-  branch: `${process.env.TINA_PUBLIC_BRANCH}` || "",// custom branch env override
-    //process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_REF || // Vercel branch env
-    //process.env.HEAD || "", // Netlify branch env
-  token: `${process.env.TINA_TOKEN}` || "",
+  clientId,
+  branch,
+  token,
   media: {
     // If you wanted cloudinary do this
     // loadCustomStore: async () => {
