@@ -10,6 +10,7 @@
     "build": "tinacms build && next build",
     "build:local": "tinacms build --skip-cloud-checks --content=local && next build",
     "optimize:images": "node scripts/optimize-images.mjs",
+    "optimize:export": "node scripts/optimize-export.mjs",
     "start": "serve out",
     "lint": "next lint"
   },

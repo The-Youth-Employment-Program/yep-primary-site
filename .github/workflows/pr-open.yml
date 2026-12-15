@@ -17,4 +17,9 @@ jobs:
           node-version: "22"
           cache: "npm"
       - run: npm ci
-      - run: npm run build
+      - name: Build TinaCMS
+        run: npx tinacms build
+      - name: Build with Next.js (static export)
+        run: npx next build
+      - name: Optimize exported images
+        run: npm run optimize:export
