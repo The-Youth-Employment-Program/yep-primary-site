@@ -5,7 +5,10 @@ import { BranchContact, queries } from '../tina/__generated__/types';
 
 
 export const YepFoot = () => {
-  
+  // Evaluated at build time for the static export, so this reflects the year
+  // the deployed page was generated.
+  const buildYear = new Date().getFullYear();
+
   return (
     <>
     <svg className="text-salmon-red" viewBox="0 0 1920 126.45264" xmlns="http://www.w3.org/2000/svg">
@@ -20,7 +23,7 @@ export const YepFoot = () => {
         <div className="pb-6 col-span-full md:pb-0 md:col-span-6">
           <a rel="noopener noreferrer" href="/" className="flex justify-center space-x-3 md:justify-start">
             <div className="flex items-center justify-center w-20 h-20 rounded-full dark:bg-salmon-red">
-              <img src="/logo.svg" alt="Home" className="flex-shrink-0 w-20 h-20 cursor-pointer"/>
+              <img src="/logo.svg" alt="Youth Employment Program home" loading="lazy" decoding="async" className="flex-shrink-0 w-20 h-20 cursor-pointer"/>
             </div>
             <span className="self-center text-2xl font-bold">The Youth Employment Program</span>
           </a>
@@ -68,7 +71,7 @@ export const YepFoot = () => {
       </div>
       <div className="grid justify-center pt-6 lg:justify-between">
         <div className="flex flex-col self-center text-sm text-center md:block lg:col-start-1 md:space-x-6">
-          <span>©2024 All rights reserved</span>
+          <span>©{buildYear} All rights reserved</span>
           {/* <a rel="noopener noreferrer" href="#">
             <span>Privacy policy</span>
           </a>

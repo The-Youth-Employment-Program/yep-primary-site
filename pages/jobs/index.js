@@ -1,4 +1,5 @@
 import { Layout } from "../../components/Layout";
+import { Seo } from "../../components/Seo";
 import Link from "next/link";
 import { useTina } from "tinacms/dist/react";
 import { tinaField } from "tinacms/dist/react";
@@ -6,6 +7,7 @@ import { TinaMarkdown } from "tinacms/dist/rich-text";
 import { client } from "../../tina/__generated__/client";
 import { YepHead } from "../../components/YepHead";
 import { YepFoot } from "../../components/YepFoot";
+import { isVisibleJob } from "../../lib/locations";
 
 export default function JobsList(props) {
   // data passes though in production mode and data is updated to the sidebar data in edit-mode
@@ -14,15 +16,19 @@ export default function JobsList(props) {
     variables: props.variables,
     data: props.data,
   });
-  const jobsList = data.jobsConnection.edges;
+  const jobsList = (data.jobsConnection.edges ?? []).filter(({ node }) => isVisibleJob(node));
   let jobstyle = `{jobs.node.image}`;
   
   return (
     <>
     <Layout>
+      <Seo title="Careers" description="Open positions with the Youth Employment Program." />
       <YepHead />
       <main className='text-salmon-dark-g1 my-6 mx-0 sm:mx-10 sm:mb-10 md:mx-16 md:mb-16 lg:mx-24 lg:mb-24'>
         <h1 className="text-2xl font-semibold tracking-wide">Available Positions</h1>
+        {jobsList.length === 0 && (
+          <p className="my-8 text-salmon-dark-g2">There are no open positions right now. Check back soon or contact us to learn about future opportunities.</p>
+        )}
         <p className="mb-4">The Youth Employment Program is an innovative non-profit looking for candidates interested in dedicating themselves to the growth of this meaningful organization for at least two years! We make such a big impact on the landscape by doing conservation projects and by mentoring our employees. All candidates must be physically capable of working and teaching the very physical conservation techniques that are required by their position. We work in sweet wild landscapes! We get to camp out in the field most of the summer. Get in your public land fix. Seasonal positions have the possibility to expand into fulltime position or careers as we grow together.</p>
 
 {/* <div className="grid mx-2 sm:grid-cols-2 xl:grid-cols-4 sm:gap-4 md:gap-8 lg:gap-16"> */}
@@ -46,7 +52,7 @@ export default function JobsList(props) {
                           </h6>
                         </a>
                         <div className="inline-block mr-4 pt-2 align-middle uppercase tracking-wide font-semibold border-0 text-salmon-tan border-salmon-tan">
-                            {job.node.branch?.branch}
+                            {job.node.branch?.branch || "General"}
                           </div>
                       </div>
                       <p className="line-clamp-2 px-8">{job.node.brief}</p>
@@ -76,7 +82,7 @@ export default function JobsList(props) {
                           </h6>
                         </a>
                         <div className="inline-block mr-4 pt-2 align-middle uppercase tracking-wide font-semibold border-0 text-salmon-tan border-salmon-tan">
-                            {job.node.branch?.branch}
+                            {job.node.branch?.branch || "General"}
                           </div>
                       </div>
                       <p className="line-clamp-2 px-8">{job.node.brief}</p>

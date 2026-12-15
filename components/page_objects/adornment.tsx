@@ -13,7 +13,7 @@ export function Adornment(props: PageSectionAdornment) {
     return(
         <article className="static z-40">  
           <div className={styleD}> {styleI}
-            <img className={styleI} src={props.adornmentImage || ""} data-tina-field={tinaField(props, "adornmentImage")} />
+            <img className={styleI} src={props.adornmentImage || ""} alt="" loading="lazy" decoding="async" data-tina-field={tinaField(props, "adornmentImage")} />
           </div>
         </article>
     )

@@ -1,4 +1,5 @@
 import { Layout } from "../../components/Layout";
+import { Seo } from "../../components/Seo";
 import Link from "next/link";
 import { tinaField, useTina } from "tinacms/dist/react";
 import { client } from "../../tina/__generated__/client";
@@ -18,6 +19,7 @@ export default function Team(props) {
 
     return (
         <Layout>
+          <Seo title="Our Team" description="Meet the staff and board of the Youth Employment Program." />
           <YepHead />
           <main className='mx-0 sm:mx-10 md:mx-20 lg:mx-24 2xl:mx-52'>
           <section>
@@ -38,7 +40,7 @@ export default function Team(props) {
                   }
               })}
             </div>
-            <Link href="team/employees" className="flex uppercase font-medium text-md text-salmon-red hover:text-salmon-tan ml-4 sm:ml-0 mb-14">Full Staff
+            <Link href="/team/employees" className="flex uppercase font-medium text-md text-salmon-red hover:text-salmon-tan ml-4 sm:ml-0 mb-14">Full Staff
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="ml-2 w-5 h-5">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
               </svg>
@@ -54,7 +56,7 @@ export default function Team(props) {
                   }
               })}
             </div>
-            <Link href="team/board" className="flex uppercase font-medium text-md text-salmon-red hover:text-salmon-tan ml-4 sm:ml-0 mb-14">Full Board
+            <Link href="/team/board" className="flex uppercase font-medium text-md text-salmon-red hover:text-salmon-tan ml-4 sm:ml-0 mb-14">Full Board
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="ml-2 w-5 h-5">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
               </svg>

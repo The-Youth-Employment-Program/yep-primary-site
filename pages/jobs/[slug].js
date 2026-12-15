@@ -5,6 +5,9 @@ import { YepHead } from "../../components/YepHead";
 import { YepFoot } from "../../components/YepFoot";
 import { TinaMarkdown } from "tinacms/dist/rich-text";
 import { tinaField } from "tinacms/dist/react";
+import { isVisibleJob } from "../../lib/locations";
+import { richTextToPlainText } from "../../lib/rich-text";
+import { Seo } from "../../components/Seo";
 
 export default function JobPosition(props) {
   // data passes though in production mode and data is updated to the sidebar data in edit-mode
@@ -27,6 +30,12 @@ export default function JobPosition(props) {
 
   return (
     <Layout>
+      <Seo
+        title={data.jobs.title}
+        description={data.jobs.brief || richTextToPlainText(data.jobs.body)}
+        image={data.jobs.image}
+        type="article"
+      />
       <YepHead />
       <main className='mx-0 sm:mx-10 md:mx-20 lg:mx-24 2xl:mx-52'>
         { !data.jobs.active && 
@@ -59,12 +68,9 @@ export default function JobPosition(props) {
                   <h1 className="text-3xl mb-2 tracking-wider font-bold" data-tina-field={tinaField(props, "title")}>{data.jobs.title}</h1>
                   <span className="absolute uppercase bottom-0 right-0 text-salmon-tan tracking-wide text-sm">{positionTerm}</span>
                 </div>
-                { data.jobs.branch?.branch &&
-                  <span className="uppercase tracking-wide text-xs">Position location: {data.jobs.branch?.branch} branch</span>
-                }
-                { !data.jobs.branch?.branch &&
-                  <span className="uppercase tracking-wide text-xs">Position location: All/Remote</span>
-                }
+                <span className="uppercase tracking-wide text-xs">
+                  Location: {data.jobs.branch?.branch || "General"}
+                </span>
                 <h2 className="text-xl font-semibold mt-6">Position Description:</h2>
                 <div className="mt-2">
                   <TinaMarkdown content={data.jobs.body}  components={{
@@ -106,9 +112,9 @@ export default function JobPosition(props) {
 
 export const getStaticPaths = async () => {
   const { data } = await client.queries.jobsConnection();
-  const paths = data.jobsConnection.edges.map((x) => {
-    return { params: { slug: x.node._sys.filename } };
-  });
+  const paths = (data.jobsConnection.edges ?? [])
+    .filter(({ node }) => isVisibleJob(node))
+    .map(({ node }) => ({ params: { slug: node._sys.filename } }));
 
   return {
     paths,
@@ -120,6 +126,10 @@ export const getStaticProps = async (ctx) => {
   const { data, query, variables } = await client.queries.jobs({
     relativePath: ctx.params.slug + ".json",
   });
+
+  if (!isVisibleJob(data.jobs)) {
+    return { notFound: true };
+  }
 
   return {
     props: {

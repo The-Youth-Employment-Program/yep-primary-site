@@ -1,14 +1,15 @@
 {
+  "active": false,
   "branch": "Dillon",
   "blurb": "YEP's Dillon branch is heavily involved with our  partners in the Southwest Montana area, with a heavy focus on education.\n",
   "contact": {
     "address": {
       "streetAddress": "225 E. Reeder St. ",
-      "city": "Dillon,",
+      "city": "Dillon",
       "state": "MT",
       "zipCode": "59725"
     },
     "branchPhone": "(208) 756-8100",
-    "primaryContact": "content/team/Jan-Adams.json"
+    "primaryContact": "content/team/Ian-Pasley.json"
   }
 }

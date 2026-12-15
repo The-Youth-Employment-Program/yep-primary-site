@@ -1,7 +1,8 @@
 {
   "title": "Welcome Dillon MT",
-  "image": "/uploads/PXL_20230801_155612981.jpg",
+  "image": "/uploads/PXL_20230801_155612981.webp",
   "body": "Welcoming the Dillon MT branch to the new Youth Employment Program website\n",
   "branch": "content/contact/Dillon.json",
-  "_template": "post"
+  "_template": "post",
+  "published": false
 }

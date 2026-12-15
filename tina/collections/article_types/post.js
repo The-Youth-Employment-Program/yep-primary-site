@@ -1,6 +1,6 @@
 export default {
     name:"post",
-    label: "Branch Post",
+    label: "Location Post",
     type:"object",
     fields: [
         {
@@ -28,7 +28,7 @@ export default {
         },
         {
           name: "branch",
-          label: "Branch",
+          label: "Location",
           type: "reference",
           collections: ['branchContact']
           

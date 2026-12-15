@@ -24,13 +24,13 @@
     {
       "sectionTitle": "Proud Supporters of the Youth Employment Program",
       "sectionText": "This page is devoted to those who uphold YEP's mission of fostering and empowering our next generations. These outstanding organizations and individuals are at the heart of YEP and our crew! YEP cannot exist the way we do without the support of our generous donators and patrons.\n",
-      "bg_img": "/uploads/PXL_20230715_164541717.jpg",
+      "bg_img": "/uploads/PXL_20230715_164541717.webp",
       "_template": "textBox"
     },
     {
       "actionCard": [
         {
-          "actionIcon": "/uploads/team/partners/Steele-Reese/steele-reese-logo.jpg",
+          "actionIcon": "/uploads/team/partners/Steele-Reese/steele-reese-logo.webp",
           "cardTitle": "Steele Reese",
           "actionText": "Need more information\n",
           "actionCall": {
@@ -39,7 +39,7 @@
           }
         },
         {
-          "actionIcon": "/uploads/team/partners/United-Way/united-way-lock-up-rgb.png",
+          "actionIcon": "/uploads/team/partners/United-Way/united-way-lock-up-rgb.webp",
           "cardTitle": "United Way",
           "actionText": "United Way has been one of our most active supporters. Whether it be donating work shirts, notebooks, or even pens, we are grateful to have found a partner as supportive of community youth as we are!\n",
           "actionCall": {
