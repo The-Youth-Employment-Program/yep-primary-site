@@ -1,5 +1,7 @@
 import React from 'react'
-import '../public/styles/global.css'
+// Tailwind source file; Next compiles it through PostCSS so new utility
+// classes in components are picked up automatically.
+import '../public/style.css'
 
 const App = ({ Component, pageProps }) => {
   return (
