@@ -32,7 +32,7 @@ export default function Newsletters(props) {
                 <div className="py-6 shadow-lg rounded-lg" key={newsletter.node.id}>
                   <div className="inline uppercase tracking-wide font-semibold border-2 text-salmon-tan border-salmon-tan p-2">{datetest}</div>
                   <Link href={`/articles/${newsletter.node._sys.filename}`}>
-                    <a>{newsletter.node._sys.filename}</a>
+                    {newsletter.node._sys.filename}
                   </Link>
                 </div>
               )
