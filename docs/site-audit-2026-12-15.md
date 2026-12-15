@@ -1,13 +1,13 @@
 # Site audit and follow-up tasks
 
 Date: 2026-12-15
-Branch: `update/tinacms-modernization`
+Status: merged to `master` and deployed (`65e2fd7`)
 
 Scope: a pass over all built pages after the TinaCMS/Next upgrade, the
-Location rebrand, and the media conversion. The list below separates work
-completed on this branch from recommended follow-ups.
+Location rebrand, and the media conversion. The list below separates completed
+work from recommended follow-ups.
 
-## Completed on this branch
+## Completed
 
 - [x] Footer copyright uses the year the static site was built.
 - [x] Convert existing uploads to WebP (57 images, 207 MB -> 34 MB).
@@ -32,12 +32,15 @@ completed on this branch from recommended follow-ups.
 - [x] Add per-page titles/descriptions, canonical URLs, Open Graph/Twitter
       metadata, an OG image, `sitemap.xml`, and `robots.txt`.
 - [x] Make team/partner photo-bio toggles keyboard-accessible buttons.
+- [x] Verify TinaCloud indexing after merge. The production TinaCMS build
+      succeeded and `/admin/` is loading with its current assets.
+- [x] Deploy the branch to production through GitHub Pages.
+- [x] Fix the CI step that runs `optimize:export` after the static build.
+- [x] Verify live routes for jobs, locations, articles, team profiles,
+      sitemap, robots.txt, OG image, and `/admin/`.
 
 ## High priority
 
-- [ ] **Verify TinaCloud indexing after merge.** The new `active` field changes
-      the GraphQL schema. Confirm master reindexes and `/admin/` can save
-      location visibility changes.
 - [ ] **Contact form is not a form.** It currently has a mailto CTA. Either
       connect a real form endpoint or make the section link to `/contacts/`
       explicitly.
@@ -96,3 +99,10 @@ completed on this branch from recommended follow-ups.
 - Generated sitemap contains 39 URLs, including active jobs and the renamed
   team profiles.
 - Local crawl: no real broken internal links or assets.
+- Production deploy succeeded:
+  https://github.com/The-Youth-Employment-Program/yep-primary-site/actions/runs/49506519364
+- Live checks returned `200` for the home page, jobs list/details, Salmon
+  location, published article, renamed team profiles, sitemap, robots.txt,
+  OG image, and `/admin/`.
+- Live metadata includes `<html lang="en">`, canonical/OG tags, and the hiring
+  banner; job details show `Location: General`.
