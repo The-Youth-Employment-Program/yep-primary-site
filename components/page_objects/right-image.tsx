@@ -27,7 +27,7 @@ export function RightImage(props: PageSectionRightImage) {
             </div>
             <div className="md:col-start-2 md:col-span-1 lg:col-span-3 rounded-e-xl bg-center bg-cover" style={{backgroundImage: `url('${props.image}')`}} data-tina-field={tinaField(props, "image")}>
                 <a className="size-full">
-                    <img className="md:hidden min-h-full" src={props.image || ""} />
+                    <img className="md:hidden min-h-full" src={props.image || ""} alt={props.title || ""} loading="lazy" decoding="async" />
                 </a>
             </div>
         </section>

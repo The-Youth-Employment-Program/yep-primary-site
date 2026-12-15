@@ -27,7 +27,7 @@ export function LeftImage(props: PageSectionLeftImage) {
             </div>
             <div className="md:col-start-1 md:col-span-1 lg:col-span-3 rounded-s-xl bg-center bg-cover" style={{backgroundImage: `url('${props.image}')`}} data-tina-field={tinaField(props, "image")}>
                 <a className="size-full">
-                    <img className="md:hidden min-h-full" src={props.image || ""} />
+                    <img className="md:hidden min-h-full" src={props.image || ""} alt={props.title || ""} loading="lazy" decoding="async" />
                 </a>
             </div>
         </section>
