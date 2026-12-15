@@ -2,7 +2,7 @@
  * @type {import('tinacms').Collection}
  */
 export default {
-    label: "Branch Information",
+    label: "Location Information",
     name:"branchContact",
     path:"content/contact",
     global:true,
@@ -10,15 +10,21 @@ export default {
     fields: [
         {
             type: "string",
-            label: "Branch Name",
+            label: "Location Name",
             name:"branch",
             isTitle:true,
             required:true,
         },
         {
+            type: "boolean",
+            label: "Show on site",
+            name: "active",
+            description: "Inactive locations are not listed or built into the production site.",
+        },
+        {
             type: "rich-text",
-            label: "Branch Exerpt",
-            description: "Optional Description of Branch",
+            label: "Location Excerpt",
+            description: "Optional description of this location. Use paragraph breaks for readability.",
             name:"blurb",
         },
         {
@@ -66,7 +72,7 @@ export default {
                 {
                     type:"reference",
                     collections:['team'],
-                    label:"Branch Contact",
+                    label:"Location Contact",
                     name:"primaryContact",
                 },
 //Add Project manager  and other administrator information here. The information will be used not on the contact page but other related pages like Work at YEP, Work with YEP, etc...
