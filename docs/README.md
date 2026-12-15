@@ -36,3 +36,5 @@ To pull site changes into the docs branch without deploying anything:
 ```bash
 git merge master
 ```
+
+- `docs/performance-baseline-2026-12-15.md` — before/after size and page-weight baseline
