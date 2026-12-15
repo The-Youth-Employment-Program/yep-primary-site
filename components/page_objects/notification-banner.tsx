@@ -2,6 +2,7 @@ import { PageSectionNotificationBanner } from "../../tina/__generated__/types";
 import { tinaField } from "tinacms/dist/react";
 import React from "react";
 import Link from 'next/link'
+import { normalizeHref } from "../../lib/links";
 
 export function NotificationBanner(props: PageSectionNotificationBanner) {
   const sectionStyle = "relative bg-origin-content bg-cover bg-center md:bg-[center_-4rem] bg-no-repeat" //top-left works well... trying to find better option
@@ -12,7 +13,7 @@ export function NotificationBanner(props: PageSectionNotificationBanner) {
             <div className="flex items-center justify-between px-4 py-3">
                 <div className="">
                     {props.bannerText}
-                    <Link href={props.bannerButton?.link || "#"}>
+                    <Link href={normalizeHref(props.bannerButton?.link)}>
                         {props.bannerButton?.label}
                     </Link>
                 </div>

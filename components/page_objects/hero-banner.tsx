@@ -2,6 +2,7 @@
 import { PageSectionHeroBanner } from "../../tina/__generated__/types";
 import { tinaField } from "tinacms/dist/react";
 import React from "react";
+import { normalizeHref } from "../../lib/links";
 
 export function HeroBanner(props: PageSectionHeroBanner) {
   const sectionStyle = "relative bg-origin-content bg-cover bg-center md:bg-[center_-4rem] bg-no-repeat" //top-left works well... trying to find better option
@@ -15,12 +16,12 @@ export function HeroBanner(props: PageSectionHeroBanner) {
                 { props.heroButton?.label && 
                   <div className="max-w-2xl mt-8 mb-4">
                     { props.heroButton?.newTab && 
-                      <a className="px-5 py-3 rounded-lg shadow-md bg-salmon-red hover:bg-salmon-tan text-salmon-tan hover:text-salmon-red tracking-wider uppercase font-semibold text-lg" data-tina-field={tinaField(props, "heroButton")} href={props.heroButton?.link || "#"} target="_blank">
+                      <a className="px-5 py-3 rounded-lg shadow-md bg-salmon-red hover:bg-salmon-tan text-salmon-tan hover:text-salmon-red tracking-wider uppercase font-semibold text-lg" data-tina-field={tinaField(props, "heroButton")} href={normalizeHref(props.heroButton?.link)} target="_blank">
                         {props.heroButton?.label} 
                       </a>
                     }
                     { !props.heroButton?.newTab && 
-                      <a className="px-5 py-3 rounded-lg shadow-md bg-salmon-red hover:bg-salmon-tan text-salmon-tan hover:text-salmon-red tracking-wider uppercase font-semibold text-lg" data-tina-field={tinaField(props, "heroButton")} href={props.heroButton?.link || "#"}>
+                      <a className="px-5 py-3 rounded-lg shadow-md bg-salmon-red hover:bg-salmon-tan text-salmon-tan hover:text-salmon-red tracking-wider uppercase font-semibold text-lg" data-tina-field={tinaField(props, "heroButton")} href={normalizeHref(props.heroButton?.link)}>
                         {props.heroButton?.label} 
                       </a>
                     }
@@ -31,12 +32,12 @@ export function HeroBanner(props: PageSectionHeroBanner) {
             { !props.heroText && props.heroButton?.label && 
                 <div className="text-center">
                   { props.heroButton?.newTab &&
-                    <a className="px-5 py-3 rounded-lg shadow-md bg-salmon-red hover:bg-salmon-tan text-salmon-tan hover:text-salmon-red tracking-wider uppercase font-semibold text-lg" data-tina-field={tinaField(props, "heroButton")} href={props.heroButton?.link || "#"} target="_blank">
+                    <a className="px-5 py-3 rounded-lg shadow-md bg-salmon-red hover:bg-salmon-tan text-salmon-tan hover:text-salmon-red tracking-wider uppercase font-semibold text-lg" data-tina-field={tinaField(props, "heroButton")} href={normalizeHref(props.heroButton?.link)} target="_blank">
                       {props.heroButton?.label} 
                     </a>
                   }
                   { !props.heroButton?.newTab &&
-                    <a className="px-5 py-3 rounded-lg shadow-md bg-salmon-red hover:bg-salmon-tan text-salmon-tan hover:text-salmon-red tracking-wider uppercase font-semibold text-lg" data-tina-field={tinaField(props, "heroButton")} href={props.heroButton?.link || "#"}>
+                    <a className="px-5 py-3 rounded-lg shadow-md bg-salmon-red hover:bg-salmon-tan text-salmon-tan hover:text-salmon-red tracking-wider uppercase font-semibold text-lg" data-tina-field={tinaField(props, "heroButton")} href={normalizeHref(props.heroButton?.link)}>
                       {props.heroButton?.label} 
                     </a>
                   }

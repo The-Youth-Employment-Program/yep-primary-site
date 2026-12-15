@@ -3,6 +3,7 @@ import { PageSectionLeftImage } from "../../tina/__generated__/types";
 import { TinaMarkdown } from "tinacms/dist/rich-text";
 import { tinaField } from "tinacms/dist/react";
 import React from "react";
+import { normalizeHref } from "../../lib/links";
 
 export function LeftImage(props: PageSectionLeftImage) {
     let sectionStyle = `md:grid md:grid-flow-dense md:grid-cols-2 lg:grid-cols-8 md:gap-0 md:my-10 md:rounded-lg md:shadow-md ${props.bg_color} ${props.text_color}`
@@ -18,7 +19,7 @@ export function LeftImage(props: PageSectionLeftImage) {
                     {props.mainText}
                 </div>
                 { props.pageLink &&
-                    <a className="flex items-center mt-6 hover:text-salmon-tan text-salmon-red tracking-wider uppercase font-semibold text-lg" data-tina-field={tinaField(this, "pageLink")} href={props?.pageLink?.link || "#"}>{props?.pageLink?.label}
+                    <a className="flex items-center mt-6 hover:text-salmon-tan text-salmon-red tracking-wider uppercase font-semibold text-lg" data-tina-field={tinaField(this, "pageLink")} href={normalizeHref(props?.pageLink?.link)}>{props?.pageLink?.label}
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="ml-2 w-5 h-5">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
                             </svg>
