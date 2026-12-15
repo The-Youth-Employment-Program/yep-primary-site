@@ -1,6 +1,6 @@
-import Head from "next/head";
 import Link from "next/link";
 import { Layout } from "../../components/Layout";
+import { Seo } from "../../components/Seo";
 import { useTina, tinaField } from "tinacms/dist/react";
 import { TinaMarkdown } from "tinacms/dist/rich-text";
 import { client } from "../../tina/__generated__/client";
@@ -21,7 +21,7 @@ export default function ArticleList(props) {
 
   return (
     <Layout>
-      <Head><title>Articles | Youth Employment Program</title></Head>
+      <Seo title="Stories from the field" description="Updates, crew stories, and news from the Youth Employment Program." />
       <YepHead />
       <main className='text-salmon-dark-g1 my-10 mx-0 sm:mx-10 md:mx-16 lg:mx-24'>
         <div className="max-w-3xl">

@@ -1,6 +1,6 @@
-import Head from "next/head";
 import Link from "next/link";
 import { Layout } from "../../components/Layout";
+import { Seo } from "../../components/Seo";
 import { useTina } from "tinacms/dist/react";
 import { client } from "../../tina/__generated__/client";
 import { YepHead } from "../../components/YepHead";
@@ -17,7 +17,7 @@ export default function LocationList(props) {
 
   return (
     <Layout>
-      <Head><title>Contact Us | Youth Employment Program</title></Head>
+      <Seo title="Contact Us" description="Find the Youth Employment Program location nearest you or get in touch with our team." />
       <YepHead />
       <main className='mx-0 sm:mx-10 md:mx-20 lg:mx-24 2xl:mx-52'>
         <div className="mt-24 max-w-3xl">

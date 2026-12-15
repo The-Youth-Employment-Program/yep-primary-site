@@ -1,4 +1,3 @@
-import Head from "next/head";
 import { Layout } from "../../components/Layout";
 import { useTina } from "tinacms/dist/react";
 import { TinaMarkdown } from "tinacms/dist/rich-text";
@@ -6,6 +5,8 @@ import { client } from "../../tina/__generated__/client";
 import { YepHead } from "../../components/YepHead";
 import { YepFoot } from "../../components/YepFoot";
 import { isActiveLocation } from "../../lib/locations";
+import { richTextToPlainText } from "../../lib/rich-text";
+import { Seo } from "../../components/Seo";
 
 export default function Contact(props) {
   const { data } = useTina({
@@ -20,7 +21,10 @@ export default function Contact(props) {
 
   return (
     <Layout>
-      <Head><title>Contact {location.branch} | Youth Employment Program</title></Head>
+      <Seo
+        title={`Contact ${location.branch}`}
+        description={richTextToPlainText(location.blurb) || `Contact information for the Youth Employment Program ${location.branch} location.`}
+      />
       <YepHead />
       <main className='mx-0 sm:mx-10 md:mx-20 lg:mx-24 2xl:mx-52'>
         <section className="container my-16 md:my-24 mx-auto md:px-6">

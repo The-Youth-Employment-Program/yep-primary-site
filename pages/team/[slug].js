@@ -1,8 +1,9 @@
 
 import { useCallback, useState } from 'react'
 import { TinaMarkdown } from "tinacms/dist/rich-text";
-import Head from "next/head";
 import { Layout } from "../../components/Layout";
+import { Seo } from "../../components/Seo";
+import { richTextToPlainText } from "../../lib/rich-text";
 import { tinaField, useTina } from "tinacms/dist/react";
 import { client } from "../../tina/__generated__/client";
 import { YepHead } from '../../components/YepHead';
@@ -23,9 +24,12 @@ export default function Home(props) {
     <Layout>
       <YepHead />
       <main className='mx-0 sm:mx-10 md:mx-20 lg:mx-24 2xl:mx-52'>
-      <Head>
-        <title>{data.team.name}</title>
-      </Head>
+      <Seo
+        title={data.team.name}
+        description={data.team.position || data.team.partnerType || richTextToPlainText(data.team.blurb)}
+        image={data.team.image}
+        type="profile"
+      />
       <div className="flex flex-col max-w-md p-6 shadow-lg rounded-lg text-salmon-red">
           {/* on click img is replaced by p tag */}
           { isOpen && <img onClick={toggleIsOpen} src={data.team.image} alt="" className="flex-shrink-0 object-cover h-64 rounded-lg sm:h-96 dark:bg-gray-500 aspect-square cursor-pointer" />}

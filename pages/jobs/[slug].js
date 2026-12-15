@@ -6,6 +6,8 @@ import { YepFoot } from "../../components/YepFoot";
 import { TinaMarkdown } from "tinacms/dist/rich-text";
 import { tinaField } from "tinacms/dist/react";
 import { isVisibleJob } from "../../lib/locations";
+import { richTextToPlainText } from "../../lib/rich-text";
+import { Seo } from "../../components/Seo";
 
 export default function JobPosition(props) {
   // data passes though in production mode and data is updated to the sidebar data in edit-mode
@@ -28,6 +30,12 @@ export default function JobPosition(props) {
 
   return (
     <Layout>
+      <Seo
+        title={data.jobs.title}
+        description={data.jobs.brief || richTextToPlainText(data.jobs.body)}
+        image={data.jobs.image}
+        type="article"
+      />
       <YepHead />
       <main className='mx-0 sm:mx-10 md:mx-20 lg:mx-24 2xl:mx-52'>
         { !data.jobs.active && 

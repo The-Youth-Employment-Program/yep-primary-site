@@ -1,4 +1,5 @@
 import { Layout } from "../../components/Layout";
+import { Seo } from "../../components/Seo";
 import Link from "next/link";
 import { useTina } from "tinacms/dist/react";
 import { tinaField } from "tinacms/dist/react";
@@ -21,6 +22,7 @@ export default function JobsList(props) {
   return (
     <>
     <Layout>
+      <Seo title="Careers" description="Open positions with the Youth Employment Program." />
       <YepHead />
       <main className='text-salmon-dark-g1 my-6 mx-0 sm:mx-10 sm:mb-10 md:mx-16 md:mb-16 lg:mx-24 lg:mb-24'>
         <h1 className="text-2xl font-semibold tracking-wide">Available Positions</h1>

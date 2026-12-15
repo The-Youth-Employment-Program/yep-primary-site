@@ -1,4 +1,5 @@
 import { Layout } from "../../components/Layout";
+import { Seo } from "../../components/Seo";
 import { useCallback, useState } from 'react'
 import { tinaField, useTina } from "tinacms/dist/react";
 import { client } from "../../tina/__generated__/client";
@@ -18,6 +19,7 @@ export default function Team(props) {
 
     return (
         <Layout>
+          <Seo title="Board Members" description="Meet the Youth Employment Program board." />
           <YepHead />
           <main className='mx-0 sm:mx-10 md:mx-20 lg:mx-24 2xl:mx-52'>
           <section>

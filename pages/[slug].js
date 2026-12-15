@@ -1,6 +1,6 @@
 import { TinaMarkdown } from "tinacms/dist/rich-text";
-import Head from "next/head";
 import { Layout } from "../components/Layout";
+import { Seo } from "../components/Seo";
 import { YepFoot } from "../components/YepFoot";
 import { YepHead } from "../components/YepHead";
 import { tinaField, useTina } from "tinacms/dist/react";
@@ -30,11 +30,9 @@ export default function Home(props) {
 
   return (
     <Layout>
+      <Seo title={data.page.pageTitle} />
       <YepHead />
       <main className='mx-0 sm:mx-10 md:mx-20 lg:mx-24 2xl:mx-52'>
-      <Head>
-        <title>{ data.page.pageTitle }</title>
-      </Head>
       {data.page.section?.map((part, i) =>{
           switch (part?.__typename) {
             case "PageSectionHeroBanner" : {

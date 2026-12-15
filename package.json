@@ -13,9 +13,10 @@
     "optimize:export": "node scripts/optimize-export.mjs",
     "start": "serve out",
     "lint": "next lint",
-    "predev": "npm run generate:site-data",
-    "build:next": "npm run generate:site-data && next build",
-    "generate:site-data": "node scripts/generate-site-data.mjs"
+    "predev": "npm run generate:site-data && npm run generate:seo",
+    "build:next": "npm run generate:site-data && npm run generate:seo && next build",
+    "generate:site-data": "node scripts/generate-site-data.mjs",
+    "generate:seo": "node scripts/generate-seo-files.mjs"
   },
   "dependencies": {
     "@stripe/stripe-js": "^10.5.0",

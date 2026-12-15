@@ -1,4 +1,3 @@
-import Head from "next/head";
 import { Layout } from "../../components/Layout";
 import { useTina, tinaField } from "tinacms/dist/react";
 import { client } from "../../tina/__generated__/client";
@@ -6,6 +5,8 @@ import { YepHead } from "../../components/YepHead";
 import { YepFoot } from "../../components/YepFoot";
 import { TinaMarkdown } from "tinacms/dist/rich-text";
 import { isPublishedArticle } from "../../lib/locations";
+import { richTextToPlainText } from "../../lib/rich-text";
+import { Seo } from "../../components/Seo";
 
 const markdownComponents = {
   h1: props => <h1 className="mt-8 mb-3 text-2xl font-semibold" {...props} />,
@@ -39,7 +40,12 @@ export default function ArticlePost(props) {
 
   return (
     <Layout>
-      <Head><title>{isNewsletter ? article.subtitle : article.title} | Youth Employment Program</title></Head>
+      <Seo
+        title={isNewsletter ? article.subtitle : article.title}
+        description={richTextToPlainText(article.body)}
+        image={article.image}
+        type="article"
+      />
       <YepHead />
       <main className='mx-0 sm:mx-10 md:mx-20 lg:mx-24 2xl:mx-52'>
         {!published && (
